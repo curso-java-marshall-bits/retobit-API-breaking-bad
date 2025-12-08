@@ -3,11 +3,16 @@ package dev.marshallBits.breakingBadApi.services;
 import dev.marshallBits.breakingBadApi.dto.CharacterDTO;
 import dev.marshallBits.breakingBadApi.dto.CreateCharacterDTO;
 import dev.marshallBits.breakingBadApi.models.Character;
+import dev.marshallBits.breakingBadApi.models.CharacterStatus;
 import dev.marshallBits.breakingBadApi.repositories.CharacterRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -35,17 +40,30 @@ public class CharacterServiceImpl implements CharacterService {
     @Override
     public CharacterDTO findById(Long id) {
         // PISTA: Usar characterRepository.findById(id)
-        throw new UnsupportedOperationException("¡Implementa este método!");
+        Optional<Character> byId = characterRepository.findById(id);
+        if (byId.isPresent()) {
+            return convertToDTO(byId.get());
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Recurso no encontrado");
+        }
+        
     }
 
     // TODO: Cambiar estado de Alive a Dead
     @Override
     public CharacterDTO updateStatusToDead(Long id) {
         // PISTA: Buscar personaje por ID, cambiar estado a DEAD, guardar cambios
-        throw new UnsupportedOperationException("¡Implementa este método!");
+        Optional<Character> byId = characterRepository.findById(id);
+        if (byId.isPresent()) {
+            Character character = byId.get();
+            character.setStatus(CharacterStatus.DEAD);
+            return convertToDTO(characterRepository.save(character));
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Recurso no encontrado");
+        }
     }
 
-    private CharacterDTO convertToDTO(Character character) {
+    private CharacterDTO convertToDTO( Character character) {
         return new CharacterDTO(
                 character.getId(),
                 character.getName(),

@@ -2,6 +2,7 @@ package dev.marshallBits.breakingBadApi.dto;
 
 import dev.marshallBits.breakingBadApi.models.CharacterStatus;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -20,10 +21,16 @@ public class CreateCharacterDTO {
     // Usar @NotNull para campos obligatorios
     // Usar @Size para limitar longitud de texto
 
+    @Size(max = 100)
+    @NotEmpty
+    @NotNull
     private String name;
 
+    @Size(max = 200)
+    @NotEmpty
     private String occupation;
 
+    @NotNull
     private CharacterStatus status;
 
     private String imageUrl;

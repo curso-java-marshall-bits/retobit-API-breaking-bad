@@ -3,9 +3,12 @@ package dev.marshallBits.breakingBadApi.services;
 import dev.marshallBits.breakingBadApi.dto.CharacterDTO;
 import dev.marshallBits.breakingBadApi.dto.CreateCharacterDTO;
 import dev.marshallBits.breakingBadApi.models.Character;
+import dev.marshallBits.breakingBadApi.models.CharacterStatus;
 import dev.marshallBits.breakingBadApi.repositories.CharacterRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -34,15 +37,21 @@ public class CharacterServiceImpl implements CharacterService {
     // TODO: Obtener personaje por ID
     @Override
     public CharacterDTO findById(Long id) {
-        // PISTA: Usar characterRepository.findById(id)
-        throw new UnsupportedOperationException("¡Implementa este método!");
+        return characterRepository.findById(id)
+                .map(this::convertToDTO)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Recurso no encontrado"));
     }
 
     // TODO: Cambiar estado de Alive a Dead
     @Override
     public CharacterDTO updateStatusToDead(Long id) {
-        // PISTA: Buscar personaje por ID, cambiar estado a DEAD, guardar cambios
-        throw new UnsupportedOperationException("¡Implementa este método!");
+        Character character = characterRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Recurso no encontrado"));
+
+        character.setStatus(CharacterStatus.DEAD);
+        character = characterRepository.save(character);
+
+        return convertToDTO(character);
     }
 
     private CharacterDTO convertToDTO(Character character) {

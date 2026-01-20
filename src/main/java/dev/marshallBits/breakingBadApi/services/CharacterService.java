@@ -13,9 +13,9 @@ public interface CharacterService {
     // ✅ IMPLEMENTADO: Crear nuevo personaje
     CharacterDTO createCharacter(CreateCharacterDTO createCharacterDTO);
 
-    // 🔧 PARA COMPLETAR: Obtener personaje por ID
+    // ✅ IMPLEMENTADO: Obtener personaje por ID
     CharacterDTO findById(Long id);
 
-    // 🔧 PARA COMPLETAR: Cambiar estado de Alive a Dead
+    // ✅ IMPLEMENTADO: Cambiar estado de Alive a Dead
     CharacterDTO updateStatusToDead(Long id);
 }

@@ -5,6 +5,7 @@ import dev.marshallBits.breakingBadApi.dto.CreateCharacterDTO;
 import dev.marshallBits.breakingBadApi.services.CharacterServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
@@ -33,17 +34,15 @@ public class CharacterController {
 
     // 🔧 TODO: Obtener personaje por ID
     @GetMapping("/{id}")
-    @ResponseStatus(HttpStatus.OK)
-    public CharacterDTO getCharacterById() {
-        // Usar characterService.findById(id)
-        throw new UnsupportedOperationException("¡Implementa este endpoint!");
+    public ResponseEntity<CharacterDTO> getCharacterById(@PathVariable Long id) {
+        CharacterDTO character = characterService.findById(id);
+        return ResponseEntity.ok(character);
     }
 
     // 🔧 TODO: Cambiar estado de Alive a Dead
     @PatchMapping("/{id}/status")
-    @ResponseStatus(HttpStatus.OK)
-    public CharacterDTO updateCharacterStatus() {
-        // Usar characterService.updateStatusToDead(id)
-        throw new UnsupportedOperationException("¡Implementa este endpoint!");
+    public ResponseEntity<CharacterDTO> updateStatusToDead(@PathVariable Long id) {
+        CharacterDTO updatedCharacter = characterService.updateStatusToDead(id);
+        return ResponseEntity.ok(updatedCharacter);
     }
 }

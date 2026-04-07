@@ -1,5 +1,6 @@
 package dev.marshallBits.breakingBadApi.models;
 
+import dev.marshallBits.breakingBadApi.dto.CharacterDTO;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,7 +13,7 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Character {
+public class Character extends CharacterDTO {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
